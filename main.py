@@ -37,9 +37,20 @@ class TicTacToe:
                 print("---|---|---")
         print()
 
+# Alpha (α) — Learning Rate
 # Default: alpha = 0.5 → balances past and present experience.
 # Lower values (e.g., 0.1) → slow learning; agent remembers past strongly (stable but slower).
 # Higher values (e.g., 0.9) → fast learning; reacts heavily to recent results (unstable but faster).
+#
+# Gamma (γ) — Discount Factor Controls how much the agent cares about future rewards.
+# Default: gamma = 0.9
+# Low values (0.1–0.5) → agent prefers immediate reward (short-sighted).
+# High values (0.9–0.99) → agent plans for the long game (looks ahead to win conditions).
+#
+# Epsilon (ε) — Exploration Rate Controls how often the agent explores random moves.
+# Default: epsilon = 0.1 (10% random moves)
+# Higher ε (0.3–0.5) → more exploration early; slower to exploit.
+# Lower ε (0.01) → more deterministic play; risks getting stuck in suboptimal patterns.
 class QLearningAgent:
     def __init__(self, alpha=0.5, gamma=0.9, epsilon=0.1):
         self.Q = {}
@@ -66,7 +77,7 @@ class QLearningAgent:
         self.Q[(state, action)] = new_q
 
 
-def train(agent, episodes=5000):
+def train(agent, episodes=15000):
     for episode in range(episodes):
         env = TicTacToe()
         state = tuple(env.board)
